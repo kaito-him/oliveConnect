@@ -2,6 +2,7 @@
   min-height: 100vh;
   background: var(--c-bg);
   padding: 1.5rem 2rem;
+  font-family: 'DM Sans', system-ui, sans-serif;
 }
 
 .dashboard-page__header {
@@ -14,10 +15,13 @@
 }
 
 .dashboard-page__title {
-  font-size: 1.75rem;
-  font-weight: 700;
+  font-family: 'DM Serif Display', 'Playfair Display', Georgia, serif;
+  font-size: 2.1rem;
+  font-weight: 400;
   color: var(--c-ink);
   margin: 0;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
 .dashboard-page__select {
@@ -109,10 +113,12 @@
 }
 
 .dashboard-page__section-title {
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 400;
   color: var(--c-ink);
   margin: 0 0 1rem 0;
+  letter-spacing: -0.01em;
 }
 
 .dashboard-page__pressoirs {
@@ -182,18 +188,22 @@
 }
 
 .dashboard-page__summary-label {
-  font-size: 0.875rem;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--c-ink);
-  opacity: 0.75;
+  opacity: 0.65;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
 }
 
 .dashboard-page__summary-value {
-  font-size: 1.5rem;
-  font-weight: 700;
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 400;
   color: var(--c-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
 
 .dashboard-page__loading {
@@ -244,7 +254,7 @@
   }
 
   .dashboard-page__title {
-    font-size: 1.5rem;
+    font-size: 1.7rem;
   }
 
   .dashboard-page__kpis {

@@ -5,6 +5,7 @@ import routes from '../../routes/routeRegistry.js';
 import { useAuth } from '../../controllers/AuthController.jsx';
 import Badge from '../components/ui/Badge.jsx';
 import Button from '../components/ui/Button.jsx';
+import ConfirmDialog from '../components/ui/ConfirmDialog.jsx';
 import NotificationBell from '../components/notifications/NotificationBell.jsx';
 
 /**
@@ -56,6 +57,7 @@ export default function AppLayout({ children }) {
   const [drawerOpen, setDrawerOpen] = useState(false); // mobile
   const [collapsed, setCollapsed] = useState(false); // desktop
   const [loggingOut, setLoggingOut] = useState(false);
+  const [confirmLogout, setConfirmLogout] = useState(false);
 
   // Close the drawer on navigation.
   useEffect(() => {
@@ -74,6 +76,7 @@ export default function AppLayout({ children }) {
 
   async function handleLogout() {
     setLoggingOut(true);
+    setConfirmLogout(false);
     await logout();
   }
 
@@ -127,7 +130,7 @@ export default function AppLayout({ children }) {
             variant="ghost"
             size="sm"
             loading={loggingOut}
-            onClick={handleLogout}
+            onClick={() => setConfirmLogout(true)}
             style={{ minHeight: '44px' }}
           >
             Déconnexion
@@ -170,6 +173,17 @@ export default function AppLayout({ children }) {
           {children}
         </main>
       </div>
+
+      <ConfirmDialog
+        open={confirmLogout}
+        onClose={() => setConfirmLogout(false)}
+        onConfirm={handleLogout}
+        title="Se déconnecter"
+        confirmLabel="Se déconnecter"
+        confirmVariant="danger"
+      >
+        Voulez-vous vraiment vous déconnecter de votre session ?
+      </ConfirmDialog>
 
       <style>{`
         .app-shell { min-height: 100dvh; display: flex; flex-direction: column; }

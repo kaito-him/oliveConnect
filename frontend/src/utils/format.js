@@ -1,9 +1,9 @@
 const LOCALE = 'fr-FR';
 
-/** Format an ISO date string (YYYY-MM-DD) to French long date. */
+/** Format an ISO date or datetime string (YYYY-MM-DD or YYYY-MM-DDTHH:MM:SS) to French long date. */
 export function formatDate(isoDate) {
   if (!isoDate) return '';
-  const [y, m, d] = isoDate.split('-').map(Number);
+  const [y, m, d] = isoDate.split('T')[0].split('-').map(Number);
   return new Date(y, m - 1, d).toLocaleDateString(LOCALE, {
     day: 'numeric',
     month: 'long',
