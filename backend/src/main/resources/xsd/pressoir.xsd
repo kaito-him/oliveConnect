@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <!-- Stored entity and body of POST /pressoirs, PUT /pressoirs/{id} (capacites are ignored from clients) -->
+  <xs:element name="pressoir">
+    <xs:complexType>
+      <xs:all>
+        <xs:element name="nom">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:minLength value="1"/>
+              <xs:maxLength value="100"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="latitude">
+          <xs:simpleType>
+            <xs:restriction base="xs:decimal">
+              <xs:minInclusive value="-90"/>
+              <xs:maxInclusive value="90"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="longitude">
+          <xs:simpleType>
+            <xs:restriction base="xs:decimal">
+              <xs:minInclusive value="-180"/>
+              <xs:maxInclusive value="180"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="capaciteParDefautKg">
+          <xs:simpleType>
+            <xs:restriction base="xs:int">
+              <xs:minExclusive value="0"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="capacites" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="capacite" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:all>
+                    <xs:element name="date" type="xs:date"/>
+                    <xs:element name="kg">
+                      <xs:simpleType>
+                        <xs:restriction base="xs:int">
+                          <xs:minInclusive value="0"/>
+                        </xs:restriction>
+                      </xs:simpleType>
+                    </xs:element>
+                  </xs:all>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:all>
+      <xs:attribute name="id" type="xs:string" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Body of PUT /pressoirs/{id}/capacites/{date}: only kg is read, the date comes from the URL -->
+  <xs:element name="capacite">
+    <xs:complexType>
+      <xs:all>
+        <xs:element name="date" type="xs:date" minOccurs="0"/>
+        <xs:element name="kg">
+          <xs:simpleType>
+            <xs:restriction base="xs:int">
+              <xs:minInclusive value="0"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+      </xs:all>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

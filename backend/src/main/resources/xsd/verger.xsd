@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="verger">
+    <xs:complexType>
+      <xs:all>
+        <!-- server-managed fields: optional in XSD, always overwritten by the service -->
+        <xs:element name="agriculteurId" type="xs:string" minOccurs="0"/>
+        <xs:element name="nom" type="xs:string"/>
+        <xs:element name="parcelle" type="xs:string"/>
+        <xs:element name="varieteId" type="xs:string"/>
+        <xs:element name="superficieHa" type="xs:decimal"/>
+        <xs:element name="nombreArbres" type="xs:int" minOccurs="0"/>
+        <xs:element name="latitude" type="xs:decimal"/>
+        <xs:element name="longitude" type="xs:decimal"/>
+        <xs:element name="statut" minOccurs="0">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="A_RECOLTER"/>
+              <xs:enumeration value="EN_COURS"/>
+              <xs:enumeration value="RECOLTE"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="maturite" minOccurs="0">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="VERTE"/>
+              <xs:enumeration value="EN_MATURATION"/>
+              <xs:enumeration value="OPTIMALE"/>
+              <xs:enumeration value="AVANCEE"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+      </xs:all>
+      <xs:attribute name="id" type="xs:string" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

@@ -1,0 +1,144 @@
+import React, { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
+
+import { useInscriptionController } from '../../controllers/useInscriptionController.js';
+import Alert from '../components/ui/Alert.jsx';
+import Button from '../components/ui/Button.jsx';
+import Card from '../components/ui/Card.jsx';
+import FormField from '../components/ui/FormField.jsx';
+
+const STRENGTH_TEXT = {
+  1: 'Force : faible. Utilisez au moins 8 caractères avec une lettre et un chiffre.',
+  2: 'Force : moyenne. Ajoutez des majuscules, des symboles ou plus de caractères.',
+  3: 'Force : forte.',
+};
+
+export default function RegisterPage() {
+  const { values, errors, strength, formError, submitting, done, setField, onBlur, submit } =
+    useInscriptionController();
+  const confirmRef = useRef(null);
+
+  // Move focus to the confirmation so screen-reader users hear it.
+  useEffect(() => {
+    if (done) confirmRef.current?.focus();
+  }, [done]);
+
+  const bind = (name) => ({
+    name,
+    value: values[name],
+    onChange: (e) => setField(name, e.target.value),
+    onBlur: () => onBlur(name),
+  });
+
+  return (
+    <div style={{ maxWidth: '560px', margin: '0 auto', padding: 'var(--sp-8) var(--sp-4) var(--sp-12)' }}>
+      <Card>
+        {done ? (
+          <div className="stack" role="status">
+            <h1
+              ref={confirmRef}
+              tabIndex={-1}
+              style={{ fontSize: 'var(--font-size-2xl)', fontWeight: 800, outline: 'none' }}
+            >
+              Demande envoyée
+            </h1>
+            <p>Votre demande a été envoyée. Elle sera examinée par l'administrateur.</p>
+            <Link to="/connexion" className="btn btn-primary" style={{ alignSelf: 'flex-start' }}>
+              Aller à la connexion
+            </Link>
+          </div>
+        ) : (
+          <>
+            <h1 style={{ fontSize: 'var(--font-size-2xl)', fontWeight: 800, marginBottom: 'var(--sp-1)' }}>
+              Demander mon inscription
+            </h1>
+            <p style={{ color: '#5a6a4e', fontSize: 'var(--font-size-sm)', marginBottom: 'var(--sp-5)' }}>
+              Les champs marqués d'une * sont obligatoires. Votre compte sera activé après validation par
+              l'administrateur.
+            </p>
+
+            {formError && <Alert variant="danger">{formError}</Alert>}
+
+            <form onSubmit={submit} noValidate className="stack" style={{ marginTop: formError ? 'var(--sp-4)' : 0 }}>
+              <div className="grid-2">
+                <FormField label="Nom" required error={errors.nom}>
+                  <input className="input" type="text" autoComplete="family-name" {...bind('nom')} />
+                </FormField>
+                <FormField label="Prénom" required error={errors.prenom}>
+                  <input className="input" type="text" autoComplete="given-name" {...bind('prenom')} />
+                </FormField>
+              </div>
+
+              <FormField label="Adresse e-mail" required error={errors.email}>
+                <input className="input" type="email" autoComplete="email" inputMode="email" {...bind('email')} />
+              </FormField>
+
+              <FormField
+                label="Téléphone"
+                required
+                hint="Chiffres, espaces ou +, de 8 à 15 caractères."
+                error={errors.telephone}
+              >
+                <input className="input" type="tel" autoComplete="tel" inputMode="tel" {...bind('telephone')} />
+              </FormField>
+
+              <FormField label="Commune" hint="Facultatif." error={errors.commune}>
+                <input className="input" type="text" autoComplete="address-level2" {...bind('commune')} />
+              </FormField>
+
+              <FormField
+                label="Mot de passe"
+                required
+                hint={STRENGTH_TEXT[strength.level] || '8 caractères minimum, avec au moins une lettre et un chiffre.'}
+                error={errors.motDePasse}
+              >
+                <input className="input" type="password" autoComplete="new-password" {...bind('motDePasse')} />
+              </FormField>
+
+              <FormField label="Confirmer le mot de passe" required error={errors.confirmation}>
+                <input className="input" type="password" autoComplete="new-password" {...bind('confirmation')} />
+              </FormField>
+
+              <div className="field">
+                <label
+                  style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--sp-3)', minHeight: '44px', cursor: 'pointer' }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={values.accepte}
+                    onChange={(e) => setField('accepte', e.target.checked)}
+                    onBlur={() => onBlur('accepte')}
+                    aria-required="true"
+                    aria-invalid={errors.accepte ? 'true' : undefined}
+                    aria-describedby={errors.accepte ? 'accepte-error' : undefined}
+                    style={{ width: '24px', height: '24px', marginTop: '2px', flexShrink: 0, accentColor: 'var(--c-primary)' }}
+                  />
+                  <span>
+                    J'accepte les conditions d'adhésion
+                    <span aria-hidden="true" style={{ color: 'var(--c-danger)', marginLeft: '2px' }}>*</span>
+                  </span>
+                </label>
+                {errors.accepte && (
+                  <span id="accepte-error" className="field-error" role="alert">
+                    {errors.accepte}
+                  </span>
+                )}
+              </div>
+
+              <Button type="submit" loading={submitting} style={{ width: '100%', justifyContent: 'center' }}>
+                {submitting ? 'Envoi en cours…' : 'Envoyer ma demande'}
+              </Button>
+            </form>
+
+            <p style={{ marginTop: 'var(--sp-5)', fontSize: 'var(--font-size-sm)', textAlign: 'center' }}>
+              Déjà un compte ?{' '}
+              <Link to="/connexion" style={{ color: 'var(--c-ink)', fontWeight: 700 }}>
+                Se connecter
+              </Link>
+            </p>
+          </>
+        )}
+      </Card>
+    </div>
+  );
+}

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <!-- Stored entity, archive document and body of POST /tournees (server-managed fields are optional) -->
+  <xs:element name="tournee">
+    <xs:complexType>
+      <xs:all>
+        <xs:element name="date" type="xs:date"/>
+        <xs:element name="creneau">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="MATIN"/>
+              <xs:enumeration value="APRES_MIDI"/>
+              <xs:enumeration value="JOURNEE"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="statut" minOccurs="0">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="PLANIFIEE"/>
+              <xs:enumeration value="EN_COURS"/>
+              <xs:enumeration value="TERMINEE"/>
+              <xs:enumeration value="CLOTUREE"/>
+              <xs:enumeration value="ANNULEE"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <!-- chef / resources: a missing one is a business error (RESSOURCES_INSUFFISANTES), not an XSD one -->
+        <xs:element name="chefEquipeId" type="xs:string" minOccurs="0"/>
+        <xs:element name="pressoirId" type="xs:string"/>
+        <xs:element name="ouvrierIds" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ouvrierId" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="tracteurIds" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="tracteurId" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="benneIds" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="benneId" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="etapes">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="etape" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:all>
+                    <xs:element name="ordre" type="xs:int" minOccurs="0"/>
+                    <xs:element name="vergerId" type="xs:string" minOccurs="0"/>
+                    <xs:element name="recolteId" type="xs:string"/>
+                    <xs:element name="statut" minOccurs="0">
+                      <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                          <xs:enumeration value="A_RECOLTER"/>
+                          <xs:enumeration value="EN_COURS"/>
+                          <xs:enumeration value="RECOLTE"/>
+                        </xs:restriction>
+                      </xs:simpleType>
+                    </xs:element>
+                    <xs:element name="quantiteKg" type="xs:decimal" minOccurs="0"/>
+                  </xs:all>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="volumeEstimeKg" type="xs:decimal" minOccurs="0"/>
+        <xs:element name="quantiteRecolteeKg" type="xs:decimal" minOccurs="0"/>
+        <xs:element name="avancementPct" minOccurs="0">
+          <xs:simpleType>
+            <xs:restriction base="xs:int">
+              <xs:minInclusive value="0"/>
+              <xs:maxInclusive value="100"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="remarque" type="xs:string" minOccurs="0"/>
+        <xs:element name="dateCreation" type="xs:dateTime" minOccurs="0"/>
+        <xs:element name="creeParId" type="xs:string" minOccurs="0"/>
+      </xs:all>
+      <xs:attribute name="id" type="xs:string" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

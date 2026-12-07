@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:simpleType name="nomType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="2"/>
+      <xs:maxLength value="60"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="inscription">
+    <xs:complexType>
+      <xs:all>
+        <xs:element name="nom" type="nomType"/>
+        <xs:element name="prenom" type="nomType"/>
+        <xs:element name="email">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:pattern value="[^@\s]+@[^@\s]+\.[^@\s]+"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="telephone">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:pattern value="[0-9+ ]{8,15}"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="commune" type="xs:string" minOccurs="0"/>
+        <xs:element name="motDePasse">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:minLength value="8"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <!-- server-managed: tolerated if a client sends them, always ignored -->
+        <xs:element name="role" type="xs:string" minOccurs="0"/>
+        <xs:element name="statut" type="xs:string" minOccurs="0"/>
+      </xs:all>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

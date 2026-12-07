@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="notification">
+    <xs:complexType>
+      <xs:all>
+        <xs:element name="destinataireId" type="xs:string"/>
+        <xs:element name="message" type="xs:string"/>
+        <xs:element name="priorite">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="NORMALE"/>
+              <xs:enumeration value="HAUTE"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="dateEnvoi" type="xs:string"/>
+        <xs:element name="lue" type="xs:boolean"/>
+        <xs:element name="canal">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="APP"/>
+              <xs:enumeration value="EMAIL"/>
+              <xs:enumeration value="SMS"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+      </xs:all>
+      <xs:attribute name="id" type="xs:string" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

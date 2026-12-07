@@ -1,0 +1,78 @@
+.carte-legend {
+  padding: 1rem;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.carte-legend__section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.carte-legend__title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--c-ink);
+  margin: 0;
+}
+
+.carte-legend__items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.carte-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.carte-legend__circle {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: var(--c-primary);
+  border: 2px solid var(--c-ink);
+}
+
+.carte-legend__circle--aucune {
+  border-style: none;
+  border-width: 0;
+}
+
+.carte-legend__circle--en_attente {
+  border-style: dashed;
+}
+
+.carte-legend__circle--planifiee {
+  border-style: solid;
+  border-width: 2px;
+}
+
+.carte-legend__circle--en_cours {
+  border-style: double;
+  border-width: 4px;
+}
+
+.carte-legend__circle--recoltee {
+  border-style: solid;
+  border-width: 3px;
+}
+
+.carte-legend__text {
+  font-size: 0.8125rem;
+  color: var(--c-ink);
+}
+
+@media (max-width: 768px) {
+  .carte-legend {
+    padding: 0.75rem;
+  }
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Exemple de données dynamiques OliveConnect : météo, maturité des vergers, capacités du pressoir.
+     Importez d'abord l'exemple de référentiels (les vergers et le pressoir doivent exister). -->
+<donneesDynamiques>
+  <meteo date="2026-12-04" zone="Sfax" pluieMm="0" temperatureC="17.5" risque="AUCUN"/>
+  <meteo date="2026-12-05" zone="Sfax" pluieMm="12.5" temperatureC="14" risque="PLUIE"/>
+  <meteo date="2026-12-06" pluieMm="0.5" temperatureC="15" risque="VENT"/>
+  <maturite agriculteurEmail="agriculteur@oliveconnect.tn" vergerNom="Verger Sfax Nord" niveau="EN_MATURATION" date="2026-12-03"/>
+  <maturite agriculteurEmail="agriculteur@oliveconnect.tn" vergerNom="Verger El Ain" niveau="OPTIMALE" date="2026-12-03"/>
+  <capacite pressoirNom="Pressoir Coopératif de Sfax" date="2026-12-05" kg="3000"/>
+  <capacite pressoirNom="Pressoir Coopératif de Sfax" date="2026-12-06" kg="0"/>
+</donneesDynamiques>

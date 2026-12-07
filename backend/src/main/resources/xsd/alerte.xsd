@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="alerte">
+    <xs:complexType>
+      <xs:all>
+        <xs:element name="vergerId" type="xs:string"/>
+        <!-- server-managed fields: optional in XSD, always overwritten by the service -->
+        <xs:element name="agriculteurId" type="xs:string" minOccurs="0"/>
+        <xs:element name="typeCode" type="xs:string"/>
+        <xs:element name="description" type="xs:string"/>
+        <xs:element name="latitude" type="xs:decimal"/>
+        <xs:element name="longitude" type="xs:decimal"/>
+        <xs:element name="statut" minOccurs="0">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="NOUVELLE"/>
+              <xs:enumeration value="EN_COURS_DE_TRAITEMENT"/>
+              <xs:enumeration value="TRAITEE"/>
+              <xs:enumeration value="REJETEE"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="dateSignalement" type="xs:dateTime" minOccurs="0"/>
+        <xs:element name="responsableId" type="xs:string" minOccurs="0"/>
+        <xs:element name="commentaireTraitement" type="xs:string" minOccurs="0"/>
+        <xs:element name="motifRejet" type="xs:string" minOccurs="0"/>
+        <xs:element name="recolteId" type="xs:string" minOccurs="0"/>
+      </xs:all>
+      <xs:attribute name="id" type="xs:string" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

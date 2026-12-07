@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="parametres">
+    <xs:complexType>
+      <xs:all>
+        <xs:element name="notificationEmailActive" type="xs:boolean"/>
+        <xs:element name="notificationSmsActive" type="xs:boolean"/>
+        <xs:element name="coopLatitude" type="xs:decimal"/>
+        <xs:element name="coopLongitude" type="xs:decimal"/>
+        <xs:element name="seuilStockDefaut" type="xs:int"/>
+        <xs:element name="maxEssaisConnexion" type="xs:int"/>
+        <xs:element name="dureeSessionHeures" type="xs:int"/>
+      </xs:all>
+      <xs:attribute name="id" type="xs:string" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

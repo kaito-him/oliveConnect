@@ -1,0 +1,63 @@
+.bar-chart {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.bar-chart__title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--c-ink);
+  margin: 0 0 1rem 0;
+}
+
+.bar-chart__svg {
+  width: 100%;
+  height: auto;
+  max-width: 600px;
+}
+
+.bar-chart__empty {
+  padding: 2rem;
+  text-align: center;
+  color: var(--c-ink);
+  opacity: 0.5;
+  font-size: 0.875rem;
+}
+
+.bar-chart__table {
+  margin-top: 1rem;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bar-chart__table th,
+.bar-chart__table td {
+  padding: 0.5rem;
+  border: 1px solid var(--c-border);
+  text-align: left;
+}
+
+.bar-chart__table th {
+  background: var(--c-bg);
+  font-weight: 600;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 768px) {
+  .bar-chart {
+    padding: 1rem;
+  }
+}

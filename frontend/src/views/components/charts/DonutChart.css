@@ -1,0 +1,88 @@
+.donut-chart {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.donut-chart__title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--c-ink);
+  margin: 0 0 1rem 0;
+}
+
+.donut-chart__container {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.donut-chart__svg {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+}
+
+.donut-chart__legend {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 200px;
+}
+
+.donut-chart__legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.donut-chart__legend-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.donut-chart__legend-label {
+  font-size: 0.875rem;
+  color: var(--c-ink);
+}
+
+.donut-chart__empty {
+  padding: 2rem;
+  text-align: center;
+  color: var(--c-ink);
+  opacity: 0.5;
+  font-size: 0.875rem;
+}
+
+.donut-chart__table {
+  margin-top: 1rem;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.donut-chart__table th,
+.donut-chart__table td {
+  padding: 0.5rem;
+  border: 1px solid var(--c-border);
+  text-align: left;
+}
+
+.donut-chart__table th {
+  background: var(--c-bg);
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .donut-chart {
+    padding: 1rem;
+  }
+
+  .donut-chart__container {
+    flex-direction: column;
+  }
+}

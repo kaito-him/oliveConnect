@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="recolte">
+    <xs:complexType>
+      <xs:all>
+        <xs:element name="vergerId" type="xs:string"/>
+        <!-- server-managed fields: optional in XSD, always overwritten by the service -->
+        <xs:element name="agriculteurId" type="xs:string" minOccurs="0"/>
+        <xs:element name="type">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="PLANIFIEE"/>
+              <xs:enumeration value="URGENTE"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="dateSouhaitee" type="xs:date" minOccurs="0"/>
+        <xs:element name="motif" minOccurs="0">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="MATURITE_AVANCEE"/>
+              <xs:enumeration value="PLUIE_ANNONCEE"/>
+              <xs:enumeration value="AUTRE"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="quantiteEstimeeKg" type="xs:decimal"/>
+        <xs:element name="remarques" type="xs:string" minOccurs="0"/>
+        <xs:element name="statut" minOccurs="0">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="DECLAREE"/>
+              <xs:enumeration value="COMPLEMENT_DEMANDE"/>
+              <xs:enumeration value="VALIDEE"/>
+              <xs:enumeration value="REFUSEE"/>
+              <xs:enumeration value="PLANIFIEE"/>
+              <xs:enumeration value="EN_COURS"/>
+              <xs:enumeration value="RECOLTEE"/>
+              <xs:enumeration value="ANNULEE"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="motifRefus" type="xs:string" minOccurs="0"/>
+        <xs:element name="messageComplement" type="xs:string" minOccurs="0"/>
+        <xs:element name="motifAnnulation" type="xs:string" minOccurs="0"/>
+        <xs:element name="dateDeclaration" type="xs:dateTime" minOccurs="0"/>
+        <xs:element name="dateAnnulation" type="xs:dateTime" minOccurs="0"/>
+        <xs:element name="tourneeId" type="xs:string" minOccurs="0"/>
+        <xs:element name="alerteId" type="xs:string" minOccurs="0"/>
+      </xs:all>
+      <xs:attribute name="id" type="xs:string" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

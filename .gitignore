@@ -1,0 +1,25 @@
+# Build output
+target/
+dist/
+build/
+
+# Dependencies
+node_modules/
+
+# Data / runtime
+data/
+
+# Eclipse workspace metadata
+.metadata/
+
+# Log files
+*.log
+build*.log
+
+# Environment
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db

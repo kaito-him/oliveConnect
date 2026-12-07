@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="typeAlerte">
+    <xs:complexType>
+      <xs:all>
+        <xs:element name="code" type="xs:string"/>
+        <xs:element name="libelle" type="xs:string"/>
+        <xs:element name="actif" type="xs:boolean"/>
+      </xs:all>
+      <xs:attribute name="id" type="xs:string" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

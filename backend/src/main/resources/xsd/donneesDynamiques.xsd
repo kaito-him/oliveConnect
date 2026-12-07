@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <!-- Import / export document of the dynamic data: weather, orchard maturity, pressoir capacity overrides.
+       The three kinds of record may appear in any order. -->
+
+  <xs:simpleType name="texte">
+    <xs:restriction base="xs:token">
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="donneesDynamiques">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+
+        <xs:element name="meteo">
+          <xs:complexType>
+            <xs:attribute name="date" type="xs:date" use="required"/>
+            <xs:attribute name="zone" type="texte" use="optional"/>
+            <xs:attribute name="pluieMm" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:double">
+                  <xs:minInclusive value="0"/>
+                  <xs:maxInclusive value="2000"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="temperatureC" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:double">
+                  <xs:minInclusive value="-90"/>
+                  <xs:maxInclusive value="70"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="risque" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="AUCUN"/>
+                  <xs:enumeration value="PLUIE"/>
+                  <xs:enumeration value="VENT"/>
+                  <xs:enumeration value="GEL"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="maturite">
+          <xs:complexType>
+            <xs:attribute name="agriculteurEmail" type="texte" use="required"/>
+            <xs:attribute name="vergerNom" type="texte" use="required"/>
+            <xs:attribute name="niveau" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="VERTE"/>
+                  <xs:enumeration value="EN_MATURATION"/>
+                  <xs:enumeration value="OPTIMALE"/>
+                  <xs:enumeration value="AVANCEE"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="date" type="xs:date" use="required"/>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="capacite">
+          <xs:complexType>
+            <xs:attribute name="pressoirNom" type="texte" use="required"/>
+            <xs:attribute name="date" type="xs:date" use="required"/>
+            <xs:attribute name="kg" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:int">
+                  <xs:minInclusive value="0"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+          </xs:complexType>
+        </xs:element>
+
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>
