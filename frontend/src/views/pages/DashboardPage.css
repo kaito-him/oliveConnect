@@ -1,0 +1,340 @@
+.dashboard-page {
+  min-height: 100vh;
+  padding: 1.5rem 2rem;
+  background: transparent;
+  font-family: var(--font-sans);
+}
+
+/* ── Banner: title + period selector ── */
+.dashboard-page__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1.5rem 1.75rem;
+  background: var(--grad-banner);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+}
+
+.dashboard-page__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 2.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--c-bg);
+}
+
+/* Period selector: accent-filled pill with ink text */
+.dashboard-page__select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.5rem 1.25rem;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--c-ink);
+  background: var(--c-accent);
+  border: 1.5px solid var(--c-accent-deep);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-inset), var(--shadow-sm);
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.dashboard-page__select:hover {
+  background: var(--c-accent-hover);
+}
+
+.dashboard-page__select:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.dashboard-page__select option {
+  background: var(--c-surface);
+  color: var(--c-ink);
+}
+
+/* ── Custom period ── */
+.dashboard-page__custom-period {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.dashboard-page__date-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dashboard-page__date-group label {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--c-ink);
+}
+
+.dashboard-page__date-input {
+  min-height: 44px;
+  padding: 0.5rem;
+  font-size: var(--font-size-sm);
+  color: var(--c-ink);
+  background: var(--c-surface);
+  border: 1.5px solid var(--c-border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.dashboard-page__date-input:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.dashboard-page__apply-btn {
+  min-height: 44px;
+  padding: 0.5rem 1.5rem;
+  font-weight: 600;
+  color: var(--c-ink);
+  background: var(--grad-olive);
+  border: 1.5px solid var(--c-primary-hover);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-inset), 0 1px 2px rgb(31 42 24 / 0.18);
+  cursor: pointer;
+}
+
+.dashboard-page__apply-btn:hover { opacity: 0.9; }
+
+.dashboard-page__apply-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* ── KPI row: dark grove panel with leaf texture ── */
+.dashboard-page__kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+  margin-bottom: 1.5rem;
+  padding: 1.75rem;
+  background: var(--texture-leaf), var(--grad-grove);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Thin accent underline under the most important KPI (the first one) */
+.dashboard-page__kpis > .kpi-card:first-child:not(:has(.kpi-card__skeleton))::after {
+  content: '';
+  align-self: flex-start;
+  width: 3.5rem;
+  height: 3px;
+  background: var(--c-accent);
+  border-radius: var(--radius-full);
+}
+
+/* ── Chart grids ── */
+.dashboard-page__charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.dashboard-page__charts > * { min-width: 0; }
+
+/* ── Chart-card title (shared look: Fraunces 600, 3px primary rule) ── */
+.dashboard-page__section-title {
+  display: inline-block;
+  margin: 0 0 1.25rem 0;
+  padding-bottom: 0.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--c-ink);
+  border-bottom: 3px solid var(--c-primary);
+}
+
+/* ── Press capacity ── */
+.dashboard-page__pressoirs {
+  margin-bottom: 1.5rem;
+  padding: 1.75rem;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.dashboard-page__pressoir-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Grid: header spans both columns; bar left, percentage (Fraunces) right.
+   The percentage text comes from the --pct custom property set on the item. */
+.dashboard-page__pressoir-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 1rem;
+  row-gap: 0.5rem;
+}
+
+.dashboard-page__pressoir-item::after {
+  content: var(--pct, '');
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 3.5ch;
+  text-align: right;
+  font-family: var(--font-serif);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--c-ink);
+}
+
+.dashboard-page__pressoir-header {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+}
+
+.dashboard-page__pressoir-name {
+  font-weight: 600;
+  color: var(--c-ink);
+}
+
+.dashboard-page__pressoir-value {
+  font-size: var(--font-size-sm);
+  color: var(--c-muted);
+}
+
+.dashboard-page__pressoir-bar {
+  grid-column: 1;
+  grid-row: 2;
+  height: 18px;
+  overflow: hidden;
+  background: var(--c-primary-soft);
+  border-radius: var(--radius-full);
+  box-shadow: inset 0 1px 2px rgb(31 42 24 / 0.08);
+}
+
+.dashboard-page__pressoir-fill {
+  height: 100%;
+  background: var(--grad-olive);
+  border-radius: var(--radius-full);
+  transition: width 0.3s ease;
+}
+
+/* ── Summary counters ── */
+.dashboard-page__summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 1.5rem;
+}
+
+.dashboard-page__summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.75rem;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.dashboard-page__summary-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--c-muted);
+}
+
+.dashboard-page__summary-value {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--c-primary-deep);
+}
+
+/* ── Loading / error ── */
+.dashboard-page__loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 4rem 2rem;
+}
+
+.dashboard-page__spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid var(--c-primary-soft);
+  border-top-color: var(--c-primary-deep);
+  border-radius: 50%;
+  animation: spinner-rotation 1s linear infinite;
+}
+
+@keyframes spinner-rotation {
+  to { transform: rotate(360deg); }
+}
+
+.dashboard-page__error {
+  padding: 2rem;
+  text-align: center;
+  font-size: 1rem;
+  color: var(--c-danger);
+}
+
+/* ── Responsive: KPIs 4 → 2 → 1 columns ── */
+@media (max-width: 1024px) {
+  .dashboard-page__kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard-page__charts { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .dashboard-page { padding: 1rem; }
+
+  .dashboard-page__header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.25rem;
+  }
+
+  .dashboard-page__title { font-size: 1.75rem; }
+
+  .dashboard-page__custom-period {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dashboard-page__pressoirs,
+  .dashboard-page__summary-card { padding: 1.25rem; }
+}
+
+@media (max-width: 640px) {
+  .dashboard-page__kpis {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1rem;
+  }
+}

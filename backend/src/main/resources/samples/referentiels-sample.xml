@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Exemple de référentiels OliveConnect : données de démonstration + 1 nouveau verger (Sakiet Ezzit). -->
+<referentiels>
+  <varietes>
+    <variete nom="Chemlali" description="Variété la plus répandue dans le Sahel et la région de Sfax"/>
+    <variete nom="Chetoui" description="Variété du nord, huile fruitée"/>
+    <variete nom="Chemchali" description="Variété de la région de Sfax"/>
+  </varietes>
+  <vergers>
+    <verger agriculteurEmail="agriculteur@oliveconnect.tn" nom="Verger Sfax Nord" parcelle="Parcelle A-12" varieteNom="Chemlali" superficieHa="12.5" latitude="34.7406" longitude="10.7603"/>
+    <verger agriculteurEmail="agriculteur@oliveconnect.tn" nom="Verger El Ain" parcelle="Parcelle B-07" varieteNom="Chetoui" superficieHa="8" latitude="34.8" longitude="10.7"/>
+    <verger agriculteurEmail="agriculteur@oliveconnect.tn" nom="Verger Sakiet Ezzit" parcelle="Parcelle C-03" varieteNom="Chemchali" superficieHa="6.5" latitude="34.801" longitude="10.77"/>
+  </vergers>
+  <ouvriers>
+    <ouvrier nom="Mohamed Gharbi" telephone="20111222"/>
+    <ouvrier nom="Fatma Jebali" telephone="21333444"/>
+    <ouvrier nom="Ali Chaabane" telephone="22555666"/>
+    <ouvrier nom="Salma Mrad" telephone="23777888"/>
+  </ouvriers>
+  <tracteurs>
+    <tracteur immatriculation="123 TUN 4567" etat="BON"/>
+    <tracteur immatriculation="234 TUN 8901" etat="BON"/>
+  </tracteurs>
+  <bennes>
+    <benne code="BEN-800" capaciteKg="800" etat="BON"/>
+    <benne code="BEN-1000" capaciteKg="1000" etat="BON"/>
+    <benne code="BEN-1200" capaciteKg="1200" etat="BON"/>
+  </bennes>
+  <pressoirs>
+    <pressoir nom="Pressoir Coopératif de Sfax" latitude="34.75" longitude="10.74" capaciteParDefautKg="5000"/>
+  </pressoirs>
+</referentiels>

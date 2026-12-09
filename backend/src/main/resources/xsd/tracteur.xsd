@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="tracteur">
+    <xs:complexType>
+      <xs:all>
+        <xs:element name="immatriculation">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:pattern value="[0-9A-Za-z \-]{3,15}"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="etat">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="BON"/>
+              <xs:enumeration value="EN_MAINTENANCE"/>
+              <xs:enumeration value="HORS_SERVICE"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="disponible" type="xs:boolean"/>
+      </xs:all>
+      <xs:attribute name="id" type="xs:string" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

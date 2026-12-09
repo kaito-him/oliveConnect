@@ -1,0 +1,38 @@
+/* ── Back-office (6B): accounts + rights matrix. Visual only. ── */
+
+/* Accounts: pill tabs get an accent count chip */
+.comptes-page .tab-btn .badge-accent {
+  background-color: var(--c-accent);
+  border-color: var(--c-ink);
+  color: var(--c-ink);
+  font-weight: 800;
+  margin-left: var(--sp-1);
+}
+.comptes-page .tab-btn .badge-accent::before { display: none; }
+
+/* Pending registrations: accent-soft row tint */
+.comptes-page #panel-attente .table tbody tr { background-color: var(--c-accent-soft); }
+.comptes-page #panel-attente .table tbody tr:hover { background-color: var(--c-accent); }
+
+/* Valider / Refuser: equal size, 44px */
+.comptes-page .compte-action { min-height: 44px; min-width: 104px; justify-content: center; }
+
+/* Rights matrix */
+.droits-matrix .table thead th { background-color: var(--c-ink); color: var(--c-bg); }
+.droits-matrix .table thead th:first-child,
+.droits-matrix .table tbody th[scope="row"] {
+  position: sticky; left: 0; z-index: 1;
+}
+.droits-matrix .table thead th:first-child { z-index: 2; background-color: var(--c-ink); }
+.droits-matrix .table tbody th[scope="row"] {
+  background-color: var(--c-surface);
+  box-shadow: 1px 0 0 var(--c-border);
+  min-width: 160px;
+}
+.droits-matrix .table tbody tr:hover th[scope="row"] { background-color: var(--c-accent-soft); }
+.droits-tile {
+  width: 30px; height: 30px; border-radius: var(--radius-full);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.droits-tile.is-ok { background-color: var(--c-primary-soft); color: var(--c-primary-deep); border: 1px solid var(--c-primary); }
+.droits-tile.is-no { color: var(--c-border-strong); }

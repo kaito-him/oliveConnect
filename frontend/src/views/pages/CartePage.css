@@ -1,0 +1,175 @@
+.carte-page {
+  min-height: 100vh;
+  background: var(--c-bg);
+}
+
+.carte-page__header {
+  padding: 1.5rem 2rem;
+  background: var(--c-surface);
+  border-bottom: 1px solid var(--c-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.carte-page__title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--c-ink);
+  margin: 0;
+}
+
+.carte-page__count {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--c-ink);
+  opacity: 0.75;
+  padding: 0.5rem 1rem;
+  background: var(--c-bg);
+  border-radius: var(--radius);
+}
+
+.carte-page__layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem 2rem;
+  min-height: calc(100vh - 120px);
+}
+
+.carte-page__sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: sticky;
+  top: 1.5rem;
+  align-self: start;
+}
+
+.carte-page__sidebar--hidden {
+  grid-column: 1;
+  width: auto;
+}
+
+.carte-page__toggle {
+  display: none;
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+  background: var(--c-primary);
+  color: var(--c-ink);
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 500;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.carte-page__toggle:hover {
+  opacity: 0.9;
+}
+
+.carte-page__toggle:focus {
+  outline: 2px solid var(--c-primary-deep);
+  outline-offset: 2px;
+}
+
+.carte-page__main {
+  flex: 1;
+}
+
+.carte-page__loading,
+.carte-page__error {
+  padding: 2rem;
+  text-align: center;
+  font-size: 1rem;
+  color: var(--c-ink);
+}
+
+.carte-page__error {
+  color: #B3402F;
+}
+
+@media (max-width: 1024px) {
+  .carte-page__layout {
+    grid-template-columns: 280px 1fr;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .carte-page__sidebar {
+    top: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .carte-page__header {
+    padding: 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .carte-page__title {
+    font-size: 1.5rem;
+  }
+
+  .carte-page__layout {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+
+  .carte-page__sidebar {
+    position: static;
+  }
+
+  .carte-page__toggle {
+    display: block;
+  }
+
+  .carte-page__sidebar--hidden .carte-filters,
+  .carte-page__sidebar--hidden .carte-legend {
+    display: none;
+  }
+}
+
+/* ── Visual refresh ── */
+.carte-page { background: transparent; }
+.carte-page__header { background: rgb(255 255 255 / 0.8); backdrop-filter: blur(6px); }
+.carte-page__title { font-family: var(--font-serif); font-weight: 600; font-size: 2rem; letter-spacing: -0.02em; }
+.carte-page__count { opacity: 1; color: var(--c-primary-deep); background: var(--c-primary-soft); border: 1px solid var(--c-border-strong); border-radius: var(--radius-full); font-weight: 600; }
+
+/* ── Map page look (6A) ── */
+.carte-page__count { color: var(--c-ink); background: var(--c-accent); border: 1px solid var(--c-accent-deep); }
+
+.carte-page__sidebar {
+  padding: 1.25rem;
+  background: var(--texture-leaf), var(--grad-grove);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  color: var(--c-bg);
+}
+.carte-page__layout { grid-template-columns: 320px minmax(0, 1fr); }
+.carte-page__toggle { background: var(--c-accent); color: var(--c-ink); font-weight: 600; }
+.carte-page__toggle:focus { outline-color: var(--c-accent); }
+
+.carte-page__main { height: 72vh; min-height: 320px; min-width: 0; }
+
+/* Leaflet zoom buttons: white, 44px, --radius-lg */
+.carte-page .leaflet-bar { border: none; box-shadow: var(--shadow-md, 0 2px 8px rgb(31 42 24 / 0.25)); border-radius: var(--radius-lg); }
+.carte-page .leaflet-bar a {
+  width: 44px; height: 44px; line-height: 44px;
+  background: var(--c-surface); color: var(--c-ink);
+  font-size: 1.25rem; border-bottom: 1px solid var(--c-border);
+}
+.carte-page .leaflet-bar a:first-child { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+.carte-page .leaflet-bar a:last-child { border-radius: 0 0 var(--radius-lg) var(--radius-lg); border-bottom: none; }
+.carte-page .leaflet-bar a:hover { background: var(--c-primary-soft); }
+
+@media (max-width: 1024px) {
+  .carte-page__layout { grid-template-columns: 280px minmax(0, 1fr); }
+}
+@media (max-width: 768px) {
+  .carte-page__layout { grid-template-columns: 1fr; }
+  .carte-page__sidebar { padding: 1rem; }
+  .carte-page__main { height: 60vh; }
+}

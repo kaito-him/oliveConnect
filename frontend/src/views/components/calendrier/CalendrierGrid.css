@@ -1,0 +1,163 @@
+.calendrier-grid {
+  overflow-x: auto;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.calendrier-grid__container {
+  min-width: 800px;
+}
+
+.calendrier-grid__header {
+  display: grid;
+  grid-template-columns: 200px repeat(auto-fill, minmax(80px, 1fr));
+  position: sticky;
+  top: 0;
+  background: var(--c-bg);
+  border-bottom: 2px solid var(--c-border);
+  z-index: 10;
+}
+
+.calendrier-grid__resource-header {
+  padding: 1rem;
+  font-weight: 600;
+  border-right: 1px solid var(--c-border);
+  position: sticky;
+  left: 0;
+  background: var(--c-bg);
+  z-index: 11;
+}
+
+.calendrier-grid__date-header {
+  padding: 0.5rem;
+  text-align: center;
+  border-right: 1px solid var(--c-border);
+}
+
+.calendrier-grid__date {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.calendrier-grid__creneaux {
+  display: flex;
+  justify-content: space-around;
+  font-size: 0.75rem;
+  color: var(--c-ink);
+  opacity: 0.75;
+}
+
+.calendrier-grid__group-header {
+  padding: 0.75rem 1rem;
+  background: var(--c-secondary);
+  color: var(--c-ink);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-top: 1px solid var(--c-border);
+  position: sticky;
+  left: 0;
+  z-index: 5;
+}
+
+.calendrier-grid__row {
+  display: grid;
+  grid-template-columns: 200px repeat(auto-fill, minmax(80px, 1fr));
+  border-bottom: 1px solid var(--c-border);
+}
+
+.calendrier-grid__resource-cell {
+  padding: 0.75rem 1rem;
+  border-right: 1px solid var(--c-border);
+  font-size: 0.875rem;
+  position: sticky;
+  left: 0;
+  background: var(--c-surface);
+  z-index: 5;
+}
+
+.calendrier-grid__day-cell {
+  display: flex;
+  border-right: 1px solid var(--c-border);
+}
+
+.calendrier-grid__half-cell {
+  flex: 1;
+  border-right: 1px solid var(--c-border);
+}
+
+.calendrier-grid__half-cell:last-child {
+  border-right: none;
+}
+
+.calendrier-grid__cell {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+}
+
+.calendrier-grid__cell--occupied {
+  background: var(--c-secondary);
+  cursor: pointer;
+}
+
+.calendrier-grid__cell--occupied:hover {
+  background: var(--c-primary);
+}
+
+.calendrier-grid__cell--available {
+  background: var(--c-accent);
+  opacity: 0.3;
+}
+
+.calendrier-grid__cell-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--c-ink);
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .calendrier-grid__header {
+    grid-template-columns: 150px repeat(auto-fill, minmax(60px, 1fr));
+  }
+
+  .calendrier-grid__row {
+    grid-template-columns: 150px repeat(auto-fill, minmax(60px, 1fr));
+  }
+
+  .calendrier-grid__resource-cell,
+  .calendrier-grid__resource-header {
+    font-size: 0.8125rem;
+  }
+}
+
+/* ── Visual refresh ── */
+.calendrier-grid__header,
+.calendrier-grid__resource-header { background: var(--c-secondary-soft); color: var(--c-primary-deep); }
+.calendrier-grid__group-header { background: var(--grad-leaf); letter-spacing: 0.005em; }
+.calendrier-grid__cell--occupied { background: var(--grad-leaf); transition: background-color var(--transition); }
+.calendrier-grid__cell--occupied:hover { background: var(--c-primary); }
+.calendrier-grid__cell--available { background: var(--c-accent); opacity: 0.45; }
+.calendrier-grid__creneaux { opacity: 1; color: var(--c-muted); }
+
+/* ── Control-desk refresh ── */
+.calendrier-grid { max-height: 75vh; overflow: auto; overscroll-behavior: contain; }
+.calendrier-grid__header,
+.calendrier-grid__resource-header { background: var(--c-ink); color: var(--c-bg); border-color: var(--c-ink-soft); }
+.calendrier-grid__date-header { border-right-color: var(--c-ink-soft); }
+.calendrier-grid__creneaux { color: var(--c-secondary); }
+.calendrier-grid__group-header { background: var(--grad-leaf); color: var(--c-ink); }
+.calendrier-grid__cell--occupied { background: var(--c-primary); }
+.calendrier-grid__cell--occupied:hover { background: var(--c-primary-deep); }
+.calendrier-grid__cell--occupied:hover .calendrier-grid__cell-label { color: var(--c-bg); }
+.calendrier-grid__cell--available { background: var(--c-accent); opacity: 0.22; }
+.calendrier-grid__cell-label { font-weight: 700; }
+
+@media (max-width: 768px) {
+  .calendrier-grid__container { min-width: 720px; }
+}

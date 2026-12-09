@@ -1,0 +1,113 @@
+.donut-chart {
+  position: relative;
+  min-width: 0;
+  padding: 1.75rem;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.donut-chart__title {
+  display: inline-block;
+  margin: 0 0 1.25rem 0;
+  padding-bottom: 0.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--c-ink);
+  border-bottom: 3px solid var(--c-primary);
+}
+
+.donut-chart__container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 2rem;
+}
+
+.donut-chart__svg {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+}
+
+/* Centre total in Fraunces 700 */
+.donut-chart__svg text[font-weight="700"] {
+  font-family: var(--font-serif);
+  font-variation-settings: 'opsz' 144, 'SOFT' 50;
+}
+
+.donut-chart__legend {
+  flex: 1 1 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+/* Legend: 14px round swatch, label left (wraps), value after it */
+.donut-chart__legend-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.donut-chart__legend-color {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  margin-top: 0.2rem;
+  border-radius: 50%;
+}
+
+.donut-chart__legend-label {
+  min-width: 0;
+  flex: 1;
+  font-size: var(--font-size-sm);
+  line-height: 1.4;
+  color: var(--c-ink);
+  overflow-wrap: anywhere;
+}
+
+.donut-chart__empty {
+  padding: 2rem;
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--c-muted);
+}
+
+.donut-chart__table {
+  width: 100%;
+  margin-top: 1rem;
+  border-collapse: collapse;
+}
+
+/* Keep the visually hidden table truly hidden (its width: 100% must not win) */
+.donut-chart__table.visually-hidden { width: 1px; margin-top: 0; }
+
+.donut-chart__table th,
+.donut-chart__table td {
+  padding: 0.5rem;
+  text-align: left;
+  border: 1px solid var(--c-border);
+}
+
+.donut-chart__table th {
+  font-weight: 600;
+  color: var(--c-primary-deep);
+  background: var(--c-secondary-soft);
+}
+
+@media (max-width: 768px) {
+  .donut-chart { padding: 1.25rem; }
+
+  .donut-chart__container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .donut-chart__svg { align-self: center; }
+}

@@ -1,0 +1,113 @@
+.tournee-quick-view-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(31, 42, 24, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.tournee-quick-view {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 16px rgba(31, 42, 24, 0.2);
+}
+
+.tournee-quick-view__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.tournee-quick-view__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--c-ink);
+  margin: 0;
+}
+
+.tournee-quick-view__close {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--c-ink);
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+
+.tournee-quick-view__close:hover {
+  background: var(--c-bg);
+}
+
+.tournee-quick-view__close:focus {
+  outline: 2px solid var(--c-primary-deep);
+  outline-offset: 2px;
+}
+
+.tournee-quick-view__content {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.tournee-quick-view__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.tournee-quick-view__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--c-ink);
+  opacity: 0.75;
+}
+
+.tournee-quick-view__value {
+  font-size: 1rem;
+  color: var(--c-ink);
+}
+
+.tournee-quick-view__error {
+  color: #B3402F;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 768px) {
+  .tournee-quick-view {
+    max-width: 100%;
+  }
+  
+  .tournee-quick-view__header,
+  .tournee-quick-view__content {
+    padding: 1rem;
+  }
+}
+
+/* ── Popover refresh ── */
+.tournee-quick-view {
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+}
+.tournee-quick-view__title { font-family: var(--font-serif); font-weight: 600; }
+.tournee-quick-view__label { color: var(--c-muted); opacity: 1; }
+.tournee-quick-view__error { color: var(--c-danger); }

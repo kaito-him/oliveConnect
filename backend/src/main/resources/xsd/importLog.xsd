@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="importLog">
+    <xs:complexType>
+      <xs:all>
+        <xs:element name="source">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="REFERENTIELS"/>
+              <xs:enumeration value="DYNAMIQUES"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="origine">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="MANUEL"/>
+              <xs:enumeration value="PLANIFIE"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="fichier" type="xs:string" minOccurs="0"/>
+        <xs:element name="date" type="xs:dateTime"/>
+        <xs:element name="statut">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="SUCCES"/>
+              <xs:enumeration value="ECHEC"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="crees" type="xs:nonNegativeInteger"/>
+        <xs:element name="misAJour" type="xs:nonNegativeInteger"/>
+        <xs:element name="rejetes" type="xs:nonNegativeInteger"/>
+        <xs:element name="erreurs" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="erreur" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:all>
+                    <xs:element name="ligne" type="xs:int"/>
+                    <xs:element name="element" type="xs:string"/>
+                    <xs:element name="message" type="xs:string"/>
+                  </xs:all>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:all>
+      <xs:attribute name="id" type="xs:string" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

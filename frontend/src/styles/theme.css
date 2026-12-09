@@ -1,0 +1,192 @@
+/* ============================================================
+   OliveConnect – Design tokens
+   The seven core colours below are the locked project theme.
+   Everything else (tints, deep tones, gradients, shadows) is
+   derived from them so the identity stays the same.
+   ============================================================ */
+
+:root {
+  /* ── Palette (LOCKED – do not change these seven) ── */
+  --c-primary:   #7B9268;
+  --c-secondary: #9CB687;
+  --c-accent:    #F2F098;
+  --c-bg:        #FBF9CA;
+  --c-ink:       #1F2A18;
+  --c-surface:   #FFFFFF;
+  --c-border:    #D9DFC8;
+
+  /* Semantic */
+  --c-danger:  #B3402F;
+  --c-warning: var(--c-accent);
+  --c-success: var(--c-primary);
+
+  /* ── Derived tones (built from the palette above) ── */
+  --c-primary-deep:   #4A5E38;   /* text/links/icons on light surfaces (AA on bg + white) */
+  --c-primary-night:  #2C3A22;   /* raised dark surface, banner end-stop */
+  --c-ink-deep:       #161E11;   /* deepest dark: banner start, sidebar floor */
+  --c-primary-hover:  #6A8057;
+  --c-primary-soft:   #E3EBD6;   /* tinted wells, hovers, selected rows */
+  --c-secondary-soft: #EEF4E6;
+  --c-secondary-hover:#8AA775;
+  --c-accent-hover:   #E8E577;
+  --c-accent-soft:    #FCFBD9;
+  --c-accent-deep:    #D9D64F;   /* borders / pressed edge of accent surfaces */
+  --c-bg-deep:        #F4F1AE;   /* slightly deeper cream for wells */
+  --c-ink-soft:       var(--c-primary-night);
+  --c-muted:          #4F5F44;   /* secondary text (AA on bg + white) */
+  --c-border-strong:  #BFCAA6;
+  --c-danger-soft:    #FBEAE6;
+  --c-danger-deep:    #962F21;
+
+  /* ── Gradients ── */
+  --grad-olive: linear-gradient(135deg, #8DA67A 0%, #7B9268 55%, #728A5E 100%);
+  --grad-leaf:  linear-gradient(135deg, #AEC79A 0%, #9CB687 100%);
+  --grad-sun:   linear-gradient(135deg, #F7F5B4 0%, #F2F098 100%);
+  --grad-grove: linear-gradient(160deg, var(--c-ink) 0%, var(--c-ink-deep) 100%);
+  /* Dark page banner: deep ink to night-olive, with a soft olive glow at the right */
+  --grad-banner:
+    radial-gradient(60% 140% at 100% 40%, rgb(123 146 104 / 0.42) 0%, rgb(123 146 104 / 0) 70%),
+    linear-gradient(135deg, var(--c-ink-deep) 0%, var(--c-primary-night) 100%);
+
+  /* Faint olive-leaf pattern, 5% cream — for DARK surfaces only */
+  --texture-leaf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='rgb(251,249,202)' fill-opacity='0.05'%3E%3Cpath d='M10 40C10 20 24 8 44 6C44 26 32 40 10 40Z'/%3E%3Cpath d='M58 90C58 70 72 58 92 56C92 76 80 90 58 90Z'/%3E%3Cpath d='M44 6C32 18 22 28 10 40' fill='none' stroke='rgb(251,249,202)' stroke-opacity='0.05' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E");
+
+  /* ── Typography ── */
+  --font-sans: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Fraunces', 'DM Serif Display', Georgia, serif;
+  --font-size-base: 1rem;       /* 16 px */
+  --font-size-sm:   0.875rem;   /* 14 px */
+  --font-size-xs:   0.75rem;    /* 12 px */
+  --font-size-lg:   1.125rem;   /* 18 px */
+  --font-size-xl:   1.25rem;    /* 20 px */
+  --font-size-2xl:  1.5rem;     /* 24 px – section title */
+  --font-size-3xl:  2rem;       /* 32 px */
+  --font-size-4xl:  2.5rem;     /* 40 px – page title */
+  --line-height-base: 1.55;
+  --line-height-tight: 1.2;
+
+  /* ── Spacing scale (multiples of 4 px) ── */
+  --sp-1: 0.25rem;   /*  4 px */
+  --sp-2: 0.5rem;    /*  8 px */
+  --sp-3: 0.75rem;   /* 12 px */
+  --sp-4: 1rem;      /* 16 px */
+  --sp-5: 1.25rem;   /* 20 px */
+  --sp-6: 1.5rem;    /* 24 px */
+  --sp-8: 2rem;      /* 32 px */
+  --sp-10: 2.5rem;   /* 40 px */
+  --sp-12: 3rem;     /* 48 px */
+  --sp-16: 4rem;     /* 64 px */
+  --sp-20: 5rem;     /* 80 px */
+
+  /* ── Border radius ── */
+  --radius-sm: 0.375rem;
+  --radius:    0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+  --radius-full: 9999px;
+
+  /* ── Shadows (olive-tinted, layered) ── */
+  --shadow-sm:  0 1px 2px rgb(31 42 24 / 0.06), 0 1px 1px rgb(31 42 24 / 0.04);
+  --shadow:     0 2px 4px rgb(31 42 24 / 0.05), 0 6px 16px -4px rgb(31 42 24 / 0.12);
+  --shadow-lg:  0 4px 8px rgb(31 42 24 / 0.06), 0 16px 32px -8px rgb(31 42 24 / 0.2);
+  --shadow-xl:  0 8px 16px rgb(31 42 24 / 0.08), 0 28px 56px -12px rgb(31 42 24 / 0.32);
+  --shadow-inset: inset 0 1px 0 rgb(255 255 255 / 0.55);
+  --shadow-press: 0 3px 0 rgb(31 42 24 / 0.35);   /* tactile button edge */
+
+  /* How far the first element after a page banner floats up over it */
+  --banner-overlap: 40px;
+
+  /* ── Focus ring ── */
+  --focus-ring: 0 0 0 3px var(--c-accent), 0 0 0 5px var(--c-primary-deep);
+
+  /* ── Transitions ── */
+  --transition: 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ── Reset & base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--c-ink);
+  background-color: var(--c-bg);
+  /* Soft light falling through the leaves: two faint washes over the locked cream */
+  background-image:
+    radial-gradient(1100px 480px at 88% -8%, rgb(156 182 135 / 0.26), transparent 62%),
+    radial-gradient(900px 420px at -8% 105%, rgb(123 146 104 / 0.16), transparent 60%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--c-accent);
+  color: var(--c-ink);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 650;
+  font-optical-sizing: auto;
+  font-variation-settings: 'opsz' 144, 'SOFT' 50;
+  letter-spacing: -0.015em;
+  line-height: var(--line-height-tight);
+  color: var(--c-ink);
+}
+
+/* Section title + comfortable line length inside the app */
+h2 { font-size: var(--font-size-2xl); }
+.app-main p { max-width: 70ch; }
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--c-primary-deep);
+  text-decoration: underline;
+  text-decoration-color: rgb(85 105 63 / 0.4);
+  text-underline-offset: 3px;
+  transition: color var(--transition), text-decoration-color var(--transition);
+}
+a:hover {
+  color: var(--c-ink);
+  text-decoration-color: currentColor;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Quiet, olive-toned scrollbars (where supported) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-border-strong) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

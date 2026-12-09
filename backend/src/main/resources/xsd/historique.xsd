@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="historique">
+    <xs:complexType>
+      <xs:all>
+        <xs:element name="objetType">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="RECOLTE"/>
+              <xs:enumeration value="ALERTE"/>
+              <xs:enumeration value="TOURNEE"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="objetId" type="xs:string"/>
+        <xs:element name="statut" type="xs:string"/>
+        <xs:element name="commentaire" type="xs:string" minOccurs="0"/>
+        <xs:element name="date" type="xs:string"/>
+        <xs:element name="acteurId" type="xs:string"/>
+      </xs:all>
+      <xs:attribute name="id" type="xs:string" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

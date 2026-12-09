@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="meteoReleve">
+    <xs:complexType>
+      <xs:all>
+        <xs:element name="zone" type="xs:string" minOccurs="0"/>
+        <xs:element name="date" type="xs:date"/>
+        <xs:element name="pluieMm">
+          <xs:simpleType>
+            <xs:restriction base="xs:double">
+              <xs:minInclusive value="0"/>
+              <xs:maxInclusive value="2000"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="temperatureC">
+          <xs:simpleType>
+            <xs:restriction base="xs:double">
+              <xs:minInclusive value="-90"/>
+              <xs:maxInclusive value="70"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="risque">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="AUCUN"/>
+              <xs:enumeration value="PLUIE"/>
+              <xs:enumeration value="VENT"/>
+              <xs:enumeration value="GEL"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+      </xs:all>
+      <xs:attribute name="id" type="xs:string" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

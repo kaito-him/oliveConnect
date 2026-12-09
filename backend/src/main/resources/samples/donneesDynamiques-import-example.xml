@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ╔══════════════════════════════════════════════════════════════════╗
+  ║  OLIVECONNECT — Import des DONNÉES DYNAMIQUES                   ║
+  ║  source=DYNAMIQUES                                              ║
+  ║                                                                  ║
+  ║  ⚠ Prérequis : importer referentiels-import-example.xml avant. ║
+  ║    Les vergers et le pressoir référencés ici doivent exister.   ║
+  ║                                                                  ║
+  ║  Trois types d'enregistrements (dans n'importe quel ordre) :    ║
+  ║    <meteo>    → relevé météo par date + zone                    ║
+  ║    <maturite> → mise à jour de la maturité d'un verger         ║
+  ║    <capacite> → surcharge de capacité du pressoir pour un jour  ║
+  ╚══════════════════════════════════════════════════════════════════╝
+-->
+<donneesDynamiques>
+
+  <!-- ════════════════════════════════════════════════
+       RELEVÉS MÉTÉO
+       date        : format YYYY-MM-DD (obligatoire).
+       zone        : libellé libre, facultatif.
+                     Clé d'idempotence = date + zone.
+       pluieMm     : décimal >= 0 et <= 2000.
+       temperatureC: décimal entre -90 et 70.
+       risque      : AUCUN | PLUIE | VENT | GEL
+       ════════════════════════════════════════════════ -->
+
+  <!-- Semaine sans risque -->
+  <meteo date="2026-12-07" zone="Sfax"
+         pluieMm="0"    temperatureC="18.5" risque="AUCUN"/>
+
+  <!-- Journée pluvieuse : tournée déconseillée -->
+  <meteo date="2026-12-08" zone="Sfax"
+         pluieMm="14.5" temperatureC="13"   risque="PLUIE"/>
+
+  <!-- Vent fort -->
+  <meteo date="2026-12-09" zone="Sfax"
+         pluieMm="0"    temperatureC="11"   risque="VENT"/>
+
+  <!-- Risque de gel en fin de semaine -->
+  <meteo date="2026-12-13" zone="Sfax"
+         pluieMm="0"    temperatureC="2"    risque="GEL"/>
+
+  <!-- Relevé sans zone (zone = null en base) -->
+  <meteo date="2026-12-07"
+         pluieMm="0"    temperatureC="20"   risque="AUCUN"/>
+
+
+  <!-- ════════════════════════════════════════════════
+       MATURITÉ DES VERGERS
+       agriculteurEmail : e-mail du propriétaire du verger.
+       vergerNom        : nom exact du verger (casse ignorée).
+       niveau           : VERTE | EN_MATURATION | OPTIMALE | AVANCEE
+       date             : date de l'observation (YYYY-MM-DD).
+       ════════════════════════════════════════════════ -->
+
+  <!-- Verger prêt à récolter -->
+  <maturite agriculteurEmail="agriculteur@oliveconnect.tn"
+            vergerNom="Verger Sfax Nord"
+            niveau="OPTIMALE"
+            date="2026-12-07"/>
+
+  <!-- Verger presque prêt -->
+  <maturite agriculteurEmail="agriculteur@oliveconnect.tn"
+            vergerNom="Verger El Ain"
+            niveau="EN_MATURATION"
+            date="2026-12-07"/>
+
+  <!-- Verger déjà passé le pic -->
+  <maturite agriculteurEmail="agriculteur@oliveconnect.tn"
+            vergerNom="Verger Sakiet Ezzit"
+            niveau="AVANCEE"
+            date="2026-12-06"/>
+
+  <!-- Verger du deuxième agriculteur encore vert -->
+  <maturite agriculteurEmail="agriculteur2@oliveconnect.tn"
+            vergerNom="Verger Agareb"
+            niveau="VERTE"
+            date="2026-12-07"/>
+
+
+  <!-- ════════════════════════════════════════════════
+       CAPACITÉS DU PRESSOIR (surcharges journalières)
+       pressoirNom : nom exact du pressoir (casse ignorée).
+       date        : format YYYY-MM-DD.
+       kg          : entier >= 0 (0 = pressoir fermé ce jour).
+       Clé d'idempotence = pressoirNom + date ;
+       la valeur est remplacée si l'entrée existe déjà.
+       ════════════════════════════════════════════════ -->
+
+  <!-- Capacité réduite (maintenance partielle) -->
+  <capacite pressoirNom="Pressoir Coopératif de Sfax"
+            date="2026-12-08"
+            kg="2500"/>
+
+  <!-- Pressoir fermé (nettoyage annuel) -->
+  <capacite pressoirNom="Pressoir Coopératif de Sfax"
+            date="2026-12-09"
+            kg="0"/>
+
+  <!-- Capacité augmentée (renfort exceptionnel) -->
+  <capacite pressoirNom="Pressoir Coopératif de Sfax"
+            date="2026-12-10"
+            kg="7000"/>
+
+</donneesDynamiques>

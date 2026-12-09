@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:simpleType name="nomType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="2"/>
+      <xs:maxLength value="60"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="roleType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="AGRICULTEUR"/>
+      <xs:enumeration value="RESPONSABLE_COLLECTE"/>
+      <xs:enumeration value="CHEF_EQUIPE"/>
+      <xs:enumeration value="RESPONSABLE_LOGISTIQUE"/>
+      <xs:enumeration value="RESPONSABLE_PRESSOIR"/>
+      <xs:enumeration value="ADMINISTRATEUR"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Creation / modification of an account (motDePasse: required on creation only, checked by the service) -->
+  <xs:element name="compte">
+    <xs:complexType>
+      <xs:all>
+        <xs:element name="nom" type="nomType"/>
+        <xs:element name="prenom" type="nomType"/>
+        <xs:element name="email">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:pattern value="[^@\s]+@[^@\s]+\.[^@\s]+"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="telephone">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:pattern value="[0-9+ ]{8,15}"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="commune" type="xs:string" minOccurs="0"/>
+        <xs:element name="role" type="roleType"/>
+        <xs:element name="motDePasse" minOccurs="0">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:minLength value="8"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+      </xs:all>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Optional body of POST /utilisateurs/{id}/valider -->
+  <xs:element name="decision">
+    <xs:complexType>
+      <xs:all>
+        <xs:element name="role" type="roleType" minOccurs="0"/>
+      </xs:all>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

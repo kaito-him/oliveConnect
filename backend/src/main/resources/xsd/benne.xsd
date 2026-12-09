@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="benne">
+    <xs:complexType>
+      <xs:all>
+        <xs:element name="code">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:minLength value="1"/>
+              <xs:maxLength value="30"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="capaciteKg">
+          <xs:simpleType>
+            <xs:restriction base="xs:int">
+              <xs:minInclusive value="100"/>
+              <xs:maxInclusive value="5000"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="etat">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="BON"/>
+              <xs:enumeration value="EN_MAINTENANCE"/>
+              <xs:enumeration value="HORS_SERVICE"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="disponible" type="xs:boolean"/>
+      </xs:all>
+      <xs:attribute name="id" type="xs:string" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

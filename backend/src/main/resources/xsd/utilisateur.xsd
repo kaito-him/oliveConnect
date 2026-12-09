@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="utilisateur">
+    <xs:complexType>
+      <xs:all>
+        <xs:element name="nom" type="xs:string"/>
+        <xs:element name="prenom" type="xs:string"/>
+        <xs:element name="email" type="xs:string"/>
+        <xs:element name="telephone" type="xs:string"/>
+        <xs:element name="commune" type="xs:string" minOccurs="0"/>
+        <xs:element name="role">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="AGRICULTEUR"/>
+              <xs:enumeration value="RESPONSABLE_COLLECTE"/>
+              <xs:enumeration value="CHEF_EQUIPE"/>
+              <xs:enumeration value="RESPONSABLE_LOGISTIQUE"/>
+              <xs:enumeration value="RESPONSABLE_PRESSOIR"/>
+              <xs:enumeration value="ADMINISTRATEUR"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <!-- server-managed fields: optional in XSD -->
+        <xs:element name="statut" minOccurs="0">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="EN_ATTENTE"/>
+              <xs:enumeration value="ACTIF"/>
+              <xs:enumeration value="DESACTIVE"/>
+              <xs:enumeration value="REFUSE"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="motDePasseHash" type="xs:string" minOccurs="0"/>
+        <xs:element name="dateCreation" type="xs:string" minOccurs="0"/>
+      </xs:all>
+      <xs:attribute name="id" type="xs:string" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

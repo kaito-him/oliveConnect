@@ -1,0 +1,93 @@
+.carte-filters {
+  padding: 1.5rem;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.carte-filters__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--c-ink);
+  margin: 0;
+}
+
+.carte-filters__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.carte-filters__label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--c-ink);
+}
+
+.carte-filters__select {
+  padding: 0.5rem;
+  font-size: 0.875rem;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  min-height: 44px;
+}
+
+.carte-filters__select:focus {
+  outline: 2px solid var(--c-primary-deep);
+  outline-offset: 2px;
+}
+
+.carte-filters__group--checkbox {
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--c-border);
+}
+
+.carte-filters__checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.carte-filters__checkbox {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: var(--c-primary);
+}
+
+.carte-filters__checkbox:focus {
+  outline: 2px solid var(--c-primary-deep);
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .carte-filters {
+    padding: 1rem;
+  }
+}
+
+/* ── Visual refresh ── */
+.carte-filters__title { font-family: var(--font-serif); font-weight: 600; font-size: 1.25rem; }
+.carte-filters__select { border-width: 1.5px; border-color: var(--c-border-strong); border-radius: var(--radius); box-shadow: inset 0 1px 2px rgb(31 42 24 / 0.05); }
+.carte-filters__select:hover { border-color: var(--c-primary); }
+
+/* ── Dark side panel look (6A) ── */
+.carte-filters { background: transparent; border: none; box-shadow: none; padding: 0; }
+.carte-filters__title,
+.carte-filters__label,
+.carte-filters__checkbox-label { color: var(--c-bg); }
+.carte-filters__select { background: var(--c-bg); color: var(--c-ink); border-color: var(--c-border-strong); }
+.carte-filters__select:hover { border-color: var(--c-accent); }
+.carte-filters__select:focus,
+.carte-filters__checkbox:focus { outline-color: var(--c-accent); }
+.carte-filters__group--checkbox { border-top-color: rgb(251 249 202 / 0.2); }
+.carte-filters__checkbox { accent-color: var(--c-accent); }

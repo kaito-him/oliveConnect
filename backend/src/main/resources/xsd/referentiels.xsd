@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <!-- Import / export document of the reference data. Records are identified by business keys, never by ids.
+       Every section is optional and may be empty. -->
+
+  <!-- Non-blank text (whitespace is collapsed, so "   " is rejected) -->
+  <xs:simpleType name="texte">
+    <xs:restriction base="xs:token">
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Same, limited to the length accepted by ouvrier.xsd / pressoir.xsd -->
+  <xs:simpleType name="texte100">
+    <xs:restriction base="texte">
+      <xs:maxLength value="100"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="etatType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="BON"/>
+      <xs:enumeration value="EN_MAINTENANCE"/>
+      <xs:enumeration value="HORS_SERVICE"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="latitudeType">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="-90"/>
+      <xs:maxInclusive value="90"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="longitudeType">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="-180"/>
+      <xs:maxInclusive value="180"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="referentiels">
+    <xs:complexType>
+      <xs:all>
+
+        <xs:element name="varietes" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="variete" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:attribute name="nom" type="texte" use="required"/>
+                  <xs:attribute name="description" type="xs:string" use="optional"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="vergers" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="verger" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:attribute name="agriculteurEmail" type="texte" use="required"/>
+                  <xs:attribute name="nom" type="texte" use="required"/>
+                  <xs:attribute name="parcelle" type="texte" use="required"/>
+                  <xs:attribute name="varieteNom" type="texte" use="required"/>
+                  <xs:attribute name="superficieHa" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:decimal">
+                        <xs:minExclusive value="0"/>
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="latitude" type="latitudeType" use="required"/>
+                  <xs:attribute name="longitude" type="longitudeType" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="ouvriers" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ouvrier" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:attribute name="nom" type="texte100" use="required"/>
+                  <xs:attribute name="telephone" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:pattern value="[0-9+ ]{8,15}"/>
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="tracteurs" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="tracteur" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:attribute name="immatriculation" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:pattern value="[0-9A-Za-z \-]{3,15}"/>
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="etat" type="etatType" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="bennes" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="benne" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:attribute name="code" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:token">
+                        <xs:minLength value="1"/>
+                        <xs:maxLength value="30"/>
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="capaciteKg" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:int">
+                        <xs:minInclusive value="100"/>
+                        <xs:maxInclusive value="5000"/>
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="etat" type="etatType" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="pressoirs" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="pressoir" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:attribute name="nom" type="texte100" use="required"/>
+                  <xs:attribute name="latitude" type="latitudeType" use="required"/>
+                  <xs:attribute name="longitude" type="longitudeType" use="required"/>
+                  <xs:attribute name="capaciteParDefautKg" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:int">
+                        <xs:minExclusive value="0"/>
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+      </xs:all>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

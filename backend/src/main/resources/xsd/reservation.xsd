@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="reservation">
+    <xs:complexType>
+      <xs:all>
+        <xs:element name="ressourceType">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="OUVRIER"/>
+              <xs:enumeration value="TRACTEUR"/>
+              <xs:enumeration value="BENNE"/>
+              <xs:enumeration value="CHEF"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="ressourceId" type="xs:string"/>
+        <xs:element name="tourneeId" type="xs:string"/>
+        <xs:element name="date" type="xs:date"/>
+        <xs:element name="creneau">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="MATIN"/>
+              <xs:enumeration value="APRES_MIDI"/>
+              <xs:enumeration value="JOURNEE"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+      </xs:all>
+      <xs:attribute name="id" type="xs:string" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>
