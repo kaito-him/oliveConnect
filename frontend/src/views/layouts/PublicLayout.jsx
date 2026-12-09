@@ -1,44 +1,7 @@
 import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useAuth } from '../../controllers/AuthController.jsx';
-
-const OliveLeafIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="28"
-    height="28"
-    viewBox="0 0 28 28"
-    aria-hidden="true"
-    focusable="false"
-  >
-    <ellipse
-      cx="14"
-      cy="14"
-      rx="6"
-      ry="11"
-      fill="var(--c-primary)"
-      transform="rotate(-30 14 14)"
-    />
-    <ellipse
-      cx="14"
-      cy="14"
-      rx="3"
-      ry="8"
-      fill="var(--c-secondary)"
-      transform="rotate(-30 14 14)"
-    />
-    <line
-      x1="14"
-      y1="4"
-      x2="14"
-      y2="24"
-      stroke="var(--c-ink)"
-      strokeWidth="1"
-      transform="rotate(-30 14 14)"
-      opacity="0.3"
-    />
-  </svg>
-);
+import logoImg from '../../assets/logo.png';
 
 const NAV_LINKS = [
   { to: '/',             label: 'Accueil'       },
@@ -90,7 +53,7 @@ export default function PublicLayout({ children }) {
               color: 'var(--c-ink)',
             }}
           >
-            <OliveLeafIcon />
+            <img src={logoImg} alt="OliveConnect logo" style={{ height: '40px', width: 'auto' }} />
             <span
               style={{
                 fontWeight: 800,
@@ -115,7 +78,7 @@ export default function PublicLayout({ children }) {
                   borderRadius: 'var(--radius)',
                   textDecoration: 'none',
                   fontWeight: 600,
-                  fontSize: 'var(--font-size-sm)',
+                  fontSize: 'var(--font-size-base)',
                   color: isActive ? 'var(--c-primary)' : 'var(--c-ink)',
                   backgroundColor: isActive ? 'var(--c-bg)' : 'transparent',
                   minHeight: '44px',
@@ -277,7 +240,7 @@ export default function PublicLayout({ children }) {
                 marginBottom: 'var(--sp-3)',
               }}
             >
-              <OliveLeafIcon />
+              <img src={logoImg} alt="OliveConnect logo" style={{ height: '36px', width: 'auto' }} />
               <span style={{ fontWeight: 800, fontSize: 'var(--font-size-xl)' }}>
                 OliveConnect
               </span>

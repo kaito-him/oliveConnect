@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import logo from '../../assets/logo.png';
 
 import routes from '../../routes/routeRegistry.js';
 import { useAuth } from '../../controllers/AuthController.jsx';
@@ -115,7 +116,7 @@ export default function AppLayout({ children }) {
         </button>
 
         <Link to="/accueil" className="app-brand">
-          OliveConnect
+          <img src={logo} alt="OliveConnect" className="app-brand-logo" />
         </Link>
 
         <div className="app-topbar-user">
@@ -200,8 +201,10 @@ export default function AppLayout({ children }) {
           background: var(--c-surface); border-bottom: 1px solid var(--c-border);
         }
         .app-brand {
-          font-weight: 800; font-size: var(--font-size-xl); letter-spacing: -0.02em;
-          color: var(--c-ink); text-decoration: none; min-height: 44px; display: flex; align-items: center;
+          text-decoration: none; min-height: 44px; display: flex; align-items: center;
+        }
+        .app-brand-logo {
+          height: 36px; width: auto; display: block; object-fit: contain;
         }
         .app-topbar-user { margin-left: auto; display: flex; align-items: center; gap: var(--sp-3); }
         .app-user-name { display: none; font-weight: 600; font-size: var(--font-size-sm); }
