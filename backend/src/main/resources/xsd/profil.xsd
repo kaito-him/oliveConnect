@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <!--
+    PUT /auth/profil — user edits their own e-mail and/or password.
+    Both fields are optional: send only what you want to change.
+    If nouveauMotDePasse is present, ancienMotDePasse is mandatory (checked in the service).
+  -->
+  <xs:element name="profil">
+    <xs:complexType>
+      <xs:all>
+        <!-- New e-mail address (optional) -->
+        <xs:element name="email" minOccurs="0">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:pattern value="[^@\s]+@[^@\s]+\.[^@\s]+"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+
+        <!-- Current password — required when changing the password -->
+        <xs:element name="ancienMotDePasse" minOccurs="0">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:minLength value="1"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+
+        <!-- New password (optional) -->
+        <xs:element name="nouveauMotDePasse" minOccurs="0">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:minLength value="8"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+      </xs:all>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

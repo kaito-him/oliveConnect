@@ -8,6 +8,7 @@ import com.oliveconnect.common.Role;
 import com.oliveconnect.model.Benne;
 import com.oliveconnect.model.OuvrierSaisonnier;
 import com.oliveconnect.model.Pressoir;
+import com.oliveconnect.model.ProgressRequest;
 import com.oliveconnect.model.Recolte;
 import com.oliveconnect.model.Reservation;
 import com.oliveconnect.model.Tournee;
@@ -359,6 +360,163 @@ public class TourneeService {
                         + " est annulée : votre récolte redevient validée et sera replanifiée.", "NORMALE"));
         notificationService.notifyUser(t.getChefEquipeId(),
                 "La tournée du " + quand + " qui vous était affectée est annulée.", "NORMALE");
+        return toView(t, new Names());
+    }
+
+    // ── Suppression ──────────────────────────────────────────────────────────
+
+    /**
+     * Hard-delete a tournée. Only ANNULEE tournées can be deleted: they already
+     * have no active reservations and all récoltes have been released by annuler().
+     */
+    public void supprimer(String id) {
+        synchronized (lock) {
+            Tournee t = find(id);
+            if (!"ANNULEE".equals(t.getStatut())) {
+                throw new ApiException(HttpStatus.CONFLICT, "INVALID_OPERATION",
+                        "Seule une tournée annulée peut être supprimée",
+                        List.of("statut : " + t.getStatut()));
+            }
+            store.atomically(batch -> batch.delete(Tournee.class, t.getId()));
+        }
+        historiqueService.record(OBJET, id, "SUPPRIMEE", null);
+    }
+
+    // ── Chef d'équipe: list own tournées ─────────────────────────────────────
+
+    public TourneeViewList listForChef() {
+        AuthContext.CurrentUser me = AuthContext.current();
+        Names names = new Names();
+        List<TourneeView> views = tourneeRepository.findAll().stream()
+                .filter(t -> me.getId().equals(t.getChefEquipeId()))
+                .sorted(Comparator.comparing(Tournee::getDate, Comparator.nullsLast(Comparator.<String>reverseOrder()))
+                        .thenComparing(Tournee::getDateCreation,
+                                Comparator.nullsLast(Comparator.<String>reverseOrder())))
+                .map(t -> toView(t, names))
+                .collect(Collectors.toList());
+        return new TourneeViewList(views);
+    }
+
+    // ── Chef d'équipe: update progress ───────────────────────────────────────
+
+    public TourneeView mettreAJourProgress(String id, ProgressRequest req) {
+        AuthContext.CurrentUser me = AuthContext.current();
+
+        // Validate request values
+        if (req.getAvancementPct() < 0 || req.getAvancementPct() > 100) {
+            throw invalid("avancementPct doit être entre 0 et 100", "avancementPct : " + req.getAvancementPct());
+        }
+        if (req.getQuantiteRecolteeKg() < 0) {
+            throw invalid("quantiteRecolteeKg doit être >= 0", "quantiteRecolteeKg : " + req.getQuantiteRecolteeKg());
+        }
+
+        Tournee t;
+        List<Verger> vergersToUpdate = new ArrayList<>();
+
+        synchronized (lock) {
+            t = find(id);
+
+            // Only the assigned chef can update
+            if (!me.getId().equals(t.getChefEquipeId())) {
+                throw new ApiException(HttpStatus.FORBIDDEN, "FORBIDDEN", "Accès refusé");
+            }
+
+            // Only active tournées can be updated
+            if ("ANNULEE".equals(t.getStatut()) || "CLOTUREE".equals(t.getStatut())) {
+                throw new ApiException(HttpStatus.CONFLICT, "INVALID_TRANSITION",
+                        "Impossible de mettre à jour une tournée " + t.getStatut().toLowerCase(),
+                        List.of("statut : " + t.getStatut()));
+            }
+
+            // Build a map of etape updates keyed by ordre
+            Map<Integer, ProgressRequest.EtapeUpdate> updates = new LinkedHashMap<>();
+            if (req.getEtapes() != null) {
+                for (ProgressRequest.EtapeUpdate eu : req.getEtapes()) {
+                    if (eu.getQuantiteKg() < 0) {
+                        throw invalid("quantiteKg doit être >= 0 (étape " + eu.getOrdre() + ")",
+                                "etape[" + eu.getOrdre() + "].quantiteKg : " + eu.getQuantiteKg());
+                    }
+                    updates.put(eu.getOrdre(), eu);
+                }
+            }
+
+            // Apply etape updates and derive verger statut changes
+            for (Tournee.Etape e : t.getEtapes()) {
+                ProgressRequest.EtapeUpdate eu = updates.get(e.getOrdre());
+                if (eu != null) {
+                    e.setStatut(eu.getStatut());
+                    e.setQuantiteKg(eu.getQuantiteKg());
+
+                    // Mirror etape statut onto verger statut
+                    vergerRepository.findById(e.getVergerId()).ifPresent(v -> {
+                        String newVergerStatut = switch (eu.getStatut()) {
+                            case "EN_COURS" -> "EN_COURS";
+                            case "RECOLTE"  -> "RECOLTE";
+                            default         -> v.getStatut(); // A_RECOLTER or unchanged
+                        };
+                        if (!newVergerStatut.equals(v.getStatut())) {
+                            v.setStatut(newVergerStatut);
+                            vergersToUpdate.add(v);
+                        }
+                    });
+                }
+            }
+
+            // Apply tournée-level fields
+            t.setAvancementPct(req.getAvancementPct());
+            t.setQuantiteRecolteeKg(req.getQuantiteRecolteeKg());
+            if (req.getRemarque() != null) {
+                t.setRemarque(blankToNull(req.getRemarque()));
+            }
+
+            // Auto-transition tournée statut
+            String newStatut;
+            if (req.getAvancementPct() == 100) {
+                newStatut = "TERMINEE";
+            } else if (req.getAvancementPct() > 0) {
+                newStatut = "EN_COURS";
+            } else {
+                newStatut = t.getStatut().equals("PLANIFIEE") ? "PLANIFIEE" : t.getStatut();
+            }
+            String previousStatut = t.getStatut();
+            t.setStatut(newStatut);
+
+            final Tournee updated = t;
+            final List<Verger> vergersCopy = new ArrayList<>(vergersToUpdate);
+            store.atomically(batch -> {
+                batch.save(updated);
+                vergersCopy.forEach(batch::save);
+            });
+
+            // Record history only if statut changed
+            if (!newStatut.equals(previousStatut)) {
+                historiqueService.record(OBJET, t.getId(), newStatut,
+                        "Avancement : " + req.getAvancementPct() + "%, Quantité : " + kg(req.getQuantiteRecolteeKg()) + " kg");
+            }
+        }
+
+        // Notifications after lock release
+        if ("TERMINEE".equals(t.getStatut())) {
+            String quand = frDate(t.getDate()) + " (" + creneauLibelle(t.getCreneau()) + ")";
+            notificationService.notifyUser(t.getChefEquipeId(),
+                    "La tournée du " + quand + " est marquée comme terminée.", "NORMALE");
+            // Notify farmers whose etapes are now RECOLTE
+            for (Tournee.Etape e : t.getEtapes()) {
+                if ("RECOLTE".equals(e.getStatut())) {
+                    recolteRepository.findById(e.getRecolteId()).ifPresent(r -> {
+                        notificationService.notifyUser(r.getAgriculteurId(),
+                                "Votre récolte a été collectée le " + frDate(t.getDate()) + " : "
+                                        + kg(e.getQuantiteKg()) + " kg.", "NORMALE");
+                        r.setStatut("RECOLTEE");
+                        recolteRepository.save(r);
+                        historiqueService.record("RECOLTE", r.getId(), "RECOLTEE",
+                                "Collecte du " + frDate(t.getDate()) + " — " + kg(e.getQuantiteKg()) + " kg");
+                    });
+                }
+            }
+        }
+
+        store.putDocument("exports/tournees/" + t.getId() + ".xml", xmlMapper.toXml(t), "tournee.xsd");
         return toView(t, new Names());
     }
 

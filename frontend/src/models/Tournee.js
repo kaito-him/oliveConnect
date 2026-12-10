@@ -130,6 +130,30 @@ export class Tournee {
       '</tournee>'
     );
   }
+
+  /**
+   * Request body of PUT /tournees/{id}/progress — sent by CHEF_EQUIPE.
+   * @param {{ avancementPct: number, quantiteRecolteeKg: number,
+   *   etapes: Array<{ordre: number, statut: string, quantiteKg: number}>,
+   *   remarque?: string }} f
+   */
+  static progressRequestXml(f) {
+    const etapesXml = (f.etapes || [])
+      .map(
+        (e) =>
+          `<etape>${xml('ordre', null, e.ordre)}${xml('statut', null, e.statut)}${xml('quantiteKg', null, e.quantiteKg)}</etape>`,
+      )
+      .join('');
+    const remarque = (f.remarque || '').trim();
+    return (
+      '<progressRequest>' +
+      xml('avancementPct', null, f.avancementPct) +
+      xml('quantiteRecolteeKg', null, f.quantiteRecolteeKg) +
+      `<etapes>${etapesXml}</etapes>` +
+      (remarque ? xml('remarque', null, remarque) : '') +
+      '</progressRequest>'
+    );
+  }
 }
 
 /**

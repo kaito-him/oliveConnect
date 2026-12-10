@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { FiX } from 'react-icons/fi';
+import { FiTrash2, FiX } from 'react-icons/fi';
 
 import '../../styles/planning.css';
 
@@ -47,7 +47,7 @@ function Row({ label, children }) {
 
 const names = (refs) => (refs.length ? refs.map((r) => r.libelle).join(', ') : '—');
 
-function TourneeDrawer({ tournee, canCancel, escapeEnabled, onClose, onCancel }) {
+function TourneeDrawer({ tournee, canCancel, escapeEnabled, onClose, onCancel, onDelete }) {
   useEffect(() => {
     if (!escapeEnabled) return undefined;
     const onKey = (e) => {
@@ -135,6 +135,18 @@ function TourneeDrawer({ tournee, canCancel, escapeEnabled, onClose, onCancel })
             <div className="plan-drawer-foot">
               <Button variant="danger" onClick={() => onCancel(tournee)} style={{ minHeight: '44px', width: '100%' }}>
                 Annuler la tournée
+              </Button>
+            </div>
+          )}
+
+          {canCancel && tournee.statut === 'ANNULEE' && (
+            <div className="plan-drawer-foot">
+              <Button
+                variant="danger"
+                onClick={() => onDelete(tournee)}
+                style={{ minHeight: '44px', width: '100%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 'var(--sp-2)' }}
+              >
+                <FiTrash2 /> Supprimer définitivement
               </Button>
             </div>
           )}
@@ -251,9 +263,10 @@ export default function TourneesPage() {
         <TourneeDrawer
           tournee={ctrl.selected}
           canCancel={isCollecte}
-          escapeEnabled={!ctrl.toCancel}
+          escapeEnabled={!ctrl.toCancel && !ctrl.toDelete}
           onClose={ctrl.close}
           onCancel={ctrl.askCancel}
+          onDelete={ctrl.askDelete}
         />
       )}
 
@@ -268,6 +281,21 @@ export default function TourneesPage() {
           <Alert variant="warning">
             La tournée du {formatDate(ctrl.toCancel.date)} ({creneauLabel(ctrl.toCancel.creneau)}) sera annulée : les
             ressources sont libérées et les demandes de récolte redeviennent « Validée ».
+          </Alert>
+        )}
+      </ConfirmDialog>
+
+      <ConfirmDialog
+        open={!!ctrl.toDelete}
+        onClose={ctrl.dismissDelete}
+        onConfirm={ctrl.confirmDelete}
+        title="Supprimer la tournée"
+        confirmLabel={ctrl.busy ? 'Suppression…' : 'Supprimer définitivement'}
+      >
+        {ctrl.toDelete && (
+          <Alert variant="danger">
+            La tournée du {formatDate(ctrl.toDelete.date)} ({creneauLabel(ctrl.toDelete.creneau)}) sera supprimée
+            définitivement. Cette action est irréversible.
           </Alert>
         )}
       </ConfirmDialog>

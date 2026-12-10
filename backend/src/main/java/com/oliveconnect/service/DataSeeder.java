@@ -49,11 +49,20 @@ public class DataSeeder implements ApplicationRunner {
     }
 
     private void seedUser(String email, String nom, String prenom, String role) {
-        // Delete existing entry so password is always re-seeded
-        utilisateurRepository.findByEmail(email)
-                .ifPresent(u -> utilisateurRepository.deleteById(u.getId()));
+        // Reuse existing ID so foreign-key references (tournées, etc.) remain valid across restarts
+        String existingId = utilisateurRepository.findByEmail(email)
+                .map(Utilisateur::getId)
+                .orElse(null);
+
+        if (existingId != null) {
+            // Delete the old entry so we can re-save with updated data
+            utilisateurRepository.deleteById(existingId);
+        }
 
         Utilisateur u = new Utilisateur();
+        if (existingId != null) {
+            u.setId(existingId); // preserve ID → XmlStore.save() won't generate a new one
+        }
         u.setEmail(email);
         u.setNom(nom);
         u.setPrenom(prenom);

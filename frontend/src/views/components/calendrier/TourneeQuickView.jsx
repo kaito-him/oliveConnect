@@ -14,7 +14,7 @@ export default function TourneeQuickView({ tourneeId, onClose }) {
       setLoading(true);
       setError(null);
       try {
-        const data = await tourneeService.getTournee(tourneeId);
+        const data = await tourneeService.get(tourneeId);
         setTournee(data);
       } catch (err) {
         setError(err.message || 'Erreur lors du chargement');

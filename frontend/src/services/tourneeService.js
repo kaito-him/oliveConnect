@@ -36,4 +36,24 @@ export const tourneeService = {
   async annuler(id) {
     return Tournee.fromXml(await http.post(`/tournees/${encodeURIComponent(id)}/annuler`, null));
   },
+
+  async supprimer(id) {
+    await http.delete(`/tournees/${encodeURIComponent(id)}`);
+  },
+
+  /** CHEF_EQUIPE: list own assigned tournées. */
+  async getMesTournees() {
+    return Tournee.listFromXml(await http.get('/tournees/chef/mes-tournees'));
+  },
+
+  /**
+   * CHEF_EQUIPE: update advancement, quantities and étape statuts.
+   * @param {string} id
+   * @param {{ avancementPct: number, quantiteRecolteeKg: number, etapes: Array<{ordre: number, statut: string, quantiteKg: number}>, remarque?: string }} data
+   */
+  async mettreAJourProgress(id, data) {
+    return Tournee.fromXml(
+      await http.put(`/tournees/${encodeURIComponent(id)}/progress`, Tournee.progressRequestXml(data)),
+    );
+  },
 };

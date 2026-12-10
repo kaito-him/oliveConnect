@@ -5,6 +5,7 @@ import com.oliveconnect.common.Dates;
 import com.oliveconnect.common.Ids;
 import com.oliveconnect.common.PasswordHasher;
 import com.oliveconnect.model.LoginRequest;
+import com.oliveconnect.model.ProfileRequest;
 import com.oliveconnect.model.Session;
 import com.oliveconnect.model.Utilisateur;
 import com.oliveconnect.repository.SessionRepository;
@@ -100,6 +101,66 @@ public class AuthService {
         Utilisateur user = utilisateurRepository.findById(utilisateurId)
                 .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "UNAUTHENTICATED",
                         "Utilisateur introuvable"));
+        return UtilisateurView.from(user);
+    }
+
+    /**
+     * Lets the authenticated user change their own e-mail and/or password.
+     * <ul>
+     *   <li>If a new e-mail is supplied it must not already be used by another account.</li>
+     *   <li>If a new password is supplied the current password must be provided and correct.</li>
+     *   <li>At least one of the two changes must be requested.</li>
+     * </ul>
+     */
+    public UtilisateurView updateProfile(String utilisateurId, ProfileRequest req) {
+        Utilisateur user = utilisateurRepository.findById(utilisateurId)
+                .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "UNAUTHENTICATED",
+                        "Utilisateur introuvable"));
+
+        boolean changeEmail    = req.getEmail() != null && !req.getEmail().isBlank();
+        boolean changePassword = req.getNouveauMotDePasse() != null && !req.getNouveauMotDePasse().isBlank();
+
+        if (!changeEmail && !changePassword) {
+            throw new ApiException(HttpStatus.UNPROCESSABLE_ENTITY, "VALIDATION_ERROR",
+                    "Aucune modification demandée. Renseignez un nouvel e-mail ou un nouveau mot de passe.");
+        }
+
+        // ── Password change ───────────────────────────────────────────────────
+        if (changePassword) {
+            String ancien = req.getAncienMotDePasse();
+            if (ancien == null || ancien.isBlank()) {
+                throw new ApiException(HttpStatus.UNPROCESSABLE_ENTITY, "VALIDATION_ERROR",
+                        "Le mot de passe actuel est requis pour changer le mot de passe.",
+                        java.util.List.of("ancienMotDePasse : obligatoire"));
+            }
+            if (!PasswordHasher.verify(ancien, user.getMotDePasseHash())) {
+                throw new ApiException(HttpStatus.UNAUTHORIZED, "BAD_CREDENTIALS",
+                        "Le mot de passe actuel est incorrect.");
+            }
+            String nouveau = req.getNouveauMotDePasse();
+            if (nouveau.chars().noneMatch(Character::isLetter) || nouveau.chars().noneMatch(Character::isDigit)) {
+                throw new ApiException(HttpStatus.UNPROCESSABLE_ENTITY, "WEAK_PASSWORD",
+                        "Le nouveau mot de passe est trop faible.",
+                        java.util.List.of("Le mot de passe doit contenir au moins une lettre et un chiffre"));
+            }
+            user.setMotDePasseHash(PasswordHasher.hash(nouveau));
+        }
+
+        // ── E-mail change ─────────────────────────────────────────────────────
+        if (changeEmail) {
+            String newEmail = req.getEmail().trim();
+            boolean takenByOther = utilisateurRepository.findByEmail(newEmail)
+                    .filter(other -> !other.getId().equals(utilisateurId))
+                    .isPresent();
+            if (takenByOther) {
+                throw new ApiException(HttpStatus.CONFLICT, "EMAIL_ALREADY_USED",
+                        "Cette adresse e-mail est déjà utilisée.",
+                        java.util.List.of("email : adresse déjà utilisée"));
+            }
+            user.setEmail(newEmail);
+        }
+
+        utilisateurRepository.save(user);
         return UtilisateurView.from(user);
     }
 

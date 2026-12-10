@@ -3,6 +3,7 @@ package com.oliveconnect.controller;
 import com.oliveconnect.common.AuthContext;
 import com.oliveconnect.common.Public;
 import com.oliveconnect.model.LoginRequest;
+import com.oliveconnect.model.ProfileRequest;
 import com.oliveconnect.service.AuthService;
 import com.oliveconnect.view.SessionView;
 import com.oliveconnect.view.UtilisateurView;
@@ -11,6 +12,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -45,5 +47,12 @@ public class AuthController {
     @GetMapping(value = "/me", produces = MediaType.APPLICATION_XML_VALUE)
     public ResponseEntity<UtilisateurView> me() {
         return ResponseEntity.ok(authService.me(AuthContext.current().getId()));
+    }
+
+    @PutMapping(value = "/profil", consumes = MediaType.APPLICATION_XML_VALUE,
+            produces = MediaType.APPLICATION_XML_VALUE)
+    public ResponseEntity<UtilisateurView> updateProfile(@RequestBody String xml) {
+        ProfileRequest req = xmlMapper.parseAndValidate(xml, ProfileRequest.class, "profil.xsd");
+        return ResponseEntity.ok(authService.updateProfile(AuthContext.current().getId(), req));
     }
 }

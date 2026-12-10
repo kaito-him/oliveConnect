@@ -125,7 +125,7 @@ export default function AlerteDetailPanel({
 
         {/* Historique link */}
         <Link
-          to={`/alertes/${alerte.id}`}
+          to={`/collecte/alertes/${alerte.id}`}
           style={{ fontSize: 'var(--font-size-sm)', color: 'var(--c-primary-deep)' }}
         >
           Voir l'historique →

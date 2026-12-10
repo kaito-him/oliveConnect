@@ -19,4 +19,19 @@ export const authService = {
     const root = await http.get('/auth/me');
     return Utilisateur.fromXml(root);
   },
+
+  /**
+   * Update the signed-in user's own profile (e-mail and/or password).
+   * @param {{ email?: string, ancienMotDePasse?: string, nouveauMotDePasse?: string }} data
+   * @returns {Promise<Utilisateur>}
+   */
+  async updateProfile({ email, ancienMotDePasse, nouveauMotDePasse }) {
+    const parts = [];
+    if (email)             parts.push(xml('email',             null, email));
+    if (ancienMotDePasse)  parts.push(xml('ancienMotDePasse',  null, ancienMotDePasse));
+    if (nouveauMotDePasse) parts.push(xml('nouveauMotDePasse', null, nouveauMotDePasse));
+    const body = `<profil>${parts.join('')}</profil>`;
+    const root = await http.put('/auth/profil', body);
+    return Utilisateur.fromXml(root);
+  },
 };

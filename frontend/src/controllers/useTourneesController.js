@@ -4,7 +4,7 @@ import { tourneeService } from '../services/tourneeService.js';
 import { useToast } from '../views/components/ui/Toast.jsx';
 import { errorMessage } from '../utils/errorMessages.js';
 
-/** List of tournées with filters, detail drawer and cancellation. */
+/** List of tournées with filters, detail drawer, cancellation and deletion. */
 export function useTourneesController() {
   const toast = useToast();
   // The toast API object changes on every render: keep it in a ref to keep callbacks stable.
@@ -16,6 +16,7 @@ export function useTourneesController() {
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState(null);
   const [toCancel, setToCancel] = useState(null);
+  const [toDelete, setToDelete] = useState(null);
   const [busy, setBusy] = useState(false);
   const request = useRef(0);
 
@@ -63,6 +64,26 @@ export function useTourneesController() {
     }
   }, [toCancel, load]);
 
+  const askDelete = useCallback((t) => setToDelete(t), []);
+  const dismissDelete = useCallback(() => setToDelete(null), []);
+
+  const confirmDelete = useCallback(async () => {
+    if (!toDelete) return;
+    setBusy(true);
+    try {
+      await tourneeService.supprimer(toDelete.id);
+      toastRef.current.success('La tournée a été supprimée définitivement.');
+      setToDelete(null);
+      setSelected(null);
+      await load();
+    } catch (err) {
+      toastRef.current.error(errorMessage(err));
+      setToDelete(null);
+    } finally {
+      setBusy(false);
+    }
+  }, [toDelete, load]);
+
   return {
     filters,
     setFilter,
@@ -76,6 +97,10 @@ export function useTourneesController() {
     askCancel,
     dismissCancel,
     confirmCancel,
+    toDelete,
+    askDelete,
+    dismissDelete,
+    confirmDelete,
     busy,
   };
 }
